@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="Çin Dubai Türkiye teslimat rotası">
+  <rect width="760" height="520" fill="#f7fbff"/>
+  <path d="M0 355c90-32 165-36 240-18 96 23 155 72 264 61 85-9 145-52 256-31v153H0Z" fill="#e9f4e7"/>
+  <path d="M0 385c102-12 172 20 256 30 99 13 172-18 247-31 89-16 159-7 257 39v97H0Z" fill="#dceedd"/>
+  <path d="M91 244c63-67 151-83 249-57 104 28 166 120 325 68" fill="none" stroke="#bdd4c0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <g fill="#215b3b">
+    <path d="M91 299h80v57H91z"/>
+    <path d="M102 270h58v29h-58z"/>
+    <path d="M111 247h40v23h-40z"/>
+    <path d="M122 220h18v27h-18z"/>
+  </g>
+  <g fill="#d79b35">
+    <path d="M347 293h34v64h-34z"/>
+    <path d="M390 258h38v99h-38z"/>
+    <path d="M439 281h42v76h-42z"/>
+    <path d="M500 238h28v119h-28z"/>
+    <path d="M512 206l16 32h-32z"/>
+  </g>
+  <g fill="#c75367">
+    <path d="M616 303h85v54h-85z"/>
+    <path d="M627 277h63v26h-63z"/>
+    <path d="M642 255h34v22h-34z"/>
+    <path d="M626 357h77v14h-77z"/>
+  </g>
+  <g fill="#ffffff" opacity=".82">
+    <circle cx="145" cy="108" r="28"/>
+    <circle cx="174" cy="111" r="20"/>
+    <circle cx="117" cy="117" r="18"/>
+    <rect x="116" y="111" width="76" height="23" rx="12"/>
+    <circle cx="594" cy="114" r="24"/>
+    <circle cx="620" cy="118" r="17"/>
+    <circle cx="568" cy="122" r="17"/>
+    <rect x="568" y="118" width="67" height="20" rx="10"/>
+  </g>
+</svg>

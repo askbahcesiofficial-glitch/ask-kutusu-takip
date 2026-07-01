@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Aşk Kutusu sipariş numarası ile gönderi takip ekranı."
+    />
+    <title>Aşk Kutusu Gönderi Takibi</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="tracking-console" aria-label="Sipariş numarası ile takip">
+        <article class="lookup-panel">
+          <img class="lookup-logo" src="assets/logo-ask-kutusu.png" alt="Aşk Kutusu" />
+          <div class="lookup-heading">
+            <p class="eyebrow">GÖNDERİM NEREDE?</p>
+            <svg class="parcel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21 8-9-5-9 5 9 5 9-5Z" />
+              <path d="M3 8v8l9 5 9-5V8" />
+              <path d="M12 13v8" />
+              <path d="m7.5 5.5 9 5" />
+            </svg>
+          </div>
+          <p class="lookup-error" id="lookupError" role="alert" aria-live="polite"></p>
+          <h1 class="sr-only">Aşk Kutusu gönderinizi takip etmek için sipariş numaranızı giriniz.</h1>
+
+          <form class="tracking-form" id="trackingForm">
+            <label class="tracking-input">
+              <span class="sr-only">Takip Numarası</span>
+              <input
+                id="orderInput"
+                name="order"
+                autocomplete="off"
+                inputmode="text"
+                placeholder="Takip Numarası"
+              />
+            </label>
+            <input id="dateInput" name="date" type="hidden" />
+            <button class="primary-action" type="submit">
+              <span>GÖNDERİ SORGULA</span>
+            </button>
+          </form>
+        </article>
+
+        <aside class="status-panel result-panel tracking-result-card" aria-live="polite">
+          <div class="gauge-status" aria-label="Gönderi durumu">
+            <div class="gauge-meter" id="gaugeMeter" aria-hidden="true">
+              <img class="gauge-reference" src="assets/gauge-reference.png" alt="" />
+            </div>
+
+            <p class="gauge-state" id="statePill">KOD BEKLENİYOR</p>
+            <h2 class="sr-only" id="statusTitle">Sipariş numaranızı giriniz</h2>
+            <p class="sr-only" id="statusCopy">
+              Gönderi hareketlerini görüntülemek için sipariş numaranızı yazın.
+            </p>
+            <span class="sr-only" id="orderCode">Aşk Kutusu</span>
+            <span class="sr-only" id="dayValue">-</span>
+            <span class="sr-only" id="progressLabel">0%</span>
+            <span class="sr-only"><span id="progressFill"></span></span>
+          </div>
+
+          <dl class="tracking-readout">
+            <div>
+              <dt>Ürün</dt>
+              <dd>STANDART</dd>
+            </div>
+            <div>
+              <dt>Gönderen</dt>
+              <dd>AŞK KUTUSU</dd>
+            </div>
+            <div>
+              <dt>Belge No</dt>
+              <dd id="scanId">Sipariş numarası</dd>
+            </div>
+            <div>
+              <dt>Son işlem</dt>
+              <dd id="lastUpdated">Kod bekleniyor</dd>
+            </div>
+            <div>
+              <dt>Nerede</dt>
+              <dd id="currentLocation">Kod girildikten sonra görüntülenir</dd>
+            </div>
+            <div>
+              <dt>Tahmini teslim</dt>
+              <dd id="deliveryDate">-</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="route-grid result-section" aria-label="Teslimat rotası">
+        <article class="route-card">
+          <div class="section-title">
+            <p class="eyebrow">Rota görünümü</p>
+            <h2>Çin çıkış, Dubai aktarma, Türkiye varış</h2>
+          </div>
+          <div class="route-visual" role="img" aria-label="Çin, Dubai ve Türkiye teslimat rotası">
+            <img src="assets/route-visual.svg" alt="" />
+            <div class="route-progress" id="routeProgress"></div>
+            <span class="route-point route-point-china" data-point="china">
+              <strong>Çin</strong>
+              <small>Depo ve gümrük</small>
+            </span>
+            <span class="route-point route-point-dubai" data-point="dubai">
+              <strong>Dubai</strong>
+              <small>Aktarma merkezi</small>
+            </span>
+            <span class="route-point route-point-turkey" data-point="turkey">
+              <strong>Türkiye</strong>
+              <small>Varış ve dağıtım</small>
+            </span>
+          </div>
+        </article>
+
+        <article class="shipment-card">
+          <div class="section-title">
+            <p class="eyebrow">Gönderi özeti</p>
+            <h2>Operasyon bilgileri</h2>
+          </div>
+          <dl class="shipment-details">
+            <div>
+              <dt>Rota</dt>
+              <dd id="routeSummary">Çin - Dubai - Türkiye</dd>
+            </div>
+            <div>
+              <dt>Aktif aşama</dt>
+              <dd id="activeStage">Çıkış deposu</dd>
+            </div>
+            <div>
+              <dt>Taşıma tipi</dt>
+              <dd>Standart takipli gönderi</dd>
+            </div>
+            <div>
+              <dt>Yerel dağıtım</dt>
+              <dd id="localCarrier">Türkiye ağı bekleniyor</dd>
+            </div>
+          </dl>
+
+          <div class="stage-list" aria-label="Rota aşamaları">
+            <span data-stage="china">
+              <strong>01</strong>
+              Çin çıkış
+            </span>
+            <span data-stage="dubai">
+              <strong>02</strong>
+              Dubai aktarma
+            </span>
+            <span data-stage="turkey">
+              <strong>03</strong>
+              Türkiye varış
+            </span>
+            <span data-stage="local">
+              <strong>04</strong>
+              Yerel dağıtım
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <section class="history-section result-section" aria-label="Hareket geçmişi">
+        <article class="timeline-card">
+          <div class="section-title">
+            <p class="eyebrow">Takip akışı</p>
+            <h2>Gönderi durumunuz</h2>
+          </div>
+          <ol class="timeline" id="timelineList"></ol>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Link kopyalandı</div>
+    <script src="app.js"></script>
+  </body>
+</html>
