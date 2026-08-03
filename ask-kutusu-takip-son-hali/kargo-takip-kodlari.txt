@@ -1,40 +1,38 @@
 Aşk Kutusu Kargo Takip Kodları
 Türkiye saatiyle gün değişimi: Her gece 00:00
 
-Bugün Türkiye saatiyle 27 Haziran 2026 olduğu için:
-- 2153694260626 şu an 2. gün
-- Temmuz kodları kendi tarihleri gelene kadar başlamadı / kod bulunamadı görünür
-- Kendi tarihleri geldiğinde Türkiye saatiyle 00:00 sonrası 1. gün olarak açılır
+Ağustos kodları 1 Ağustos 2026 ile 31 Ağustos 2026 arasındadır.
+Kendi tarihleri geldiğinde Türkiye saatiyle 00:00 sonrası 1. gün olarak açılır.
+Takip süreci Çin, Dubai aktarma ve Türkiye gümrük/dağıtım akışıyla 27 gün ilerler.
 
-1. 2153694260626 - 26 Haziran 2026 Cuma - Şu an 2. gün
-2. 2153694010726 - 1 Temmuz 2026 Çarşamba - 1. gün
-3. 2153694020726 - 2 Temmuz 2026 Perşembe - 1. gün
-4. 2153694030726 - 3 Temmuz 2026 Cuma - 1. gün
-5. 2153694040726 - 4 Temmuz 2026 Cumartesi - 1. gün
-6. 2153694050726 - 5 Temmuz 2026 Pazar - 1. gün
-7. 2153694060726 - 6 Temmuz 2026 Pazartesi - 1. gün
-8. 2153694070726 - 7 Temmuz 2026 Salı - 1. gün
-9. 2153694080726 - 8 Temmuz 2026 Çarşamba - 1. gün
-10. 2153694090726 - 9 Temmuz 2026 Perşembe - 1. gün
-11. 2153694100726 - 10 Temmuz 2026 Cuma - 1. gün
-12. 2153694110726 - 11 Temmuz 2026 Cumartesi - 1. gün
-13. 2153694120726 - 12 Temmuz 2026 Pazar - 1. gün
-14. 2153694130726 - 13 Temmuz 2026 Pazartesi - 1. gün
-15. 2153694140726 - 14 Temmuz 2026 Salı - 1. gün
-16. 2153694150726 - 15 Temmuz 2026 Çarşamba - 1. gün
-17. 2153694160726 - 16 Temmuz 2026 Perşembe - 1. gün
-18. 2153694170726 - 17 Temmuz 2026 Cuma - 1. gün
-19. 2153694180726 - 18 Temmuz 2026 Cumartesi - 1. gün
-20. 2153694190726 - 19 Temmuz 2026 Pazar - 1. gün
-21. 2153694200726 - 20 Temmuz 2026 Pazartesi - 1. gün
-22. 2153694210726 - 21 Temmuz 2026 Salı - 1. gün
-23. 2153694220726 - 22 Temmuz 2026 Çarşamba - 1. gün
-24. 2153694230726 - 23 Temmuz 2026 Perşembe - 1. gün
-25. 2153694240726 - 24 Temmuz 2026 Cuma - 1. gün
-26. 2153694250726 - 25 Temmuz 2026 Cumartesi - 1. gün
-27. 2153694260726 - 26 Temmuz 2026 Pazar - 1. gün
-28. 2153694270726 - 27 Temmuz 2026 Pazartesi - 1. gün
-29. 2153694280726 - 28 Temmuz 2026 Salı - 1. gün
-30. 2153694290726 - 29 Temmuz 2026 Çarşamba - 1. gün
-31. 2153694300726 - 30 Temmuz 2026 Perşembe - 1. gün
-32. 2153694310726 - 31 Temmuz 2026 Cuma - 1. gün
+1. 2153694010826 - 1 Ağustos 2026 Cumartesi - 1. gün
+2. 2153694020826 - 2 Ağustos 2026 Pazar - 1. gün
+3. 2153694030826 - 3 Ağustos 2026 Pazartesi - 1. gün
+4. 2153694040826 - 4 Ağustos 2026 Salı - 1. gün
+5. 2153694050826 - 5 Ağustos 2026 Çarşamba - 1. gün
+6. 2153694060826 - 6 Ağustos 2026 Perşembe - 1. gün
+7. 2153694070826 - 7 Ağustos 2026 Cuma - 1. gün
+8. 2153694080826 - 8 Ağustos 2026 Cumartesi - 1. gün
+9. 2153694090826 - 9 Ağustos 2026 Pazar - 1. gün
+10. 2153694100826 - 10 Ağustos 2026 Pazartesi - 1. gün
+11. 2153694110826 - 11 Ağustos 2026 Salı - 1. gün
+12. 2153694120826 - 12 Ağustos 2026 Çarşamba - 1. gün
+13. 2153694130826 - 13 Ağustos 2026 Perşembe - 1. gün
+14. 2153694140826 - 14 Ağustos 2026 Cuma - 1. gün
+15. 2153694150826 - 15 Ağustos 2026 Cumartesi - 1. gün
+16. 2153694160826 - 16 Ağustos 2026 Pazar - 1. gün
+17. 2153694170826 - 17 Ağustos 2026 Pazartesi - 1. gün
+18. 2153694180826 - 18 Ağustos 2026 Salı - 1. gün
+19. 2153694190826 - 19 Ağustos 2026 Çarşamba - 1. gün
+20. 2153694200826 - 20 Ağustos 2026 Perşembe - 1. gün
+21. 2153694210826 - 21 Ağustos 2026 Cuma - 1. gün
+22. 2153694220826 - 22 Ağustos 2026 Cumartesi - 1. gün
+23. 2153694230826 - 23 Ağustos 2026 Pazar - 1. gün
+24. 2153694240826 - 24 Ağustos 2026 Pazartesi - 1. gün
+25. 2153694250826 - 25 Ağustos 2026 Salı - 1. gün
+26. 2153694260826 - 26 Ağustos 2026 Çarşamba - 1. gün
+27. 2153694270826 - 27 Ağustos 2026 Perşembe - 1. gün
+28. 2153694280826 - 28 Ağustos 2026 Cuma - 1. gün
+29. 2153694290826 - 29 Ağustos 2026 Cumartesi - 1. gün
+30. 2153694300826 - 30 Ağustos 2026 Pazar - 1. gün
+31. 2153694310826 - 31 Ağustos 2026 Pazartesi - 1. gün

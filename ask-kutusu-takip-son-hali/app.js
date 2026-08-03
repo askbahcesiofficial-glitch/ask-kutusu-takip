@@ -23,13 +23,16 @@ const TURKEY_DISPLAY_DATE_FORMATTER = new Intl.DateTimeFormat("tr-TR", {
   month: "long",
   year: "numeric",
 });
+const CUSTOMS_EXTRA_WAIT_DAYS = 10;
+const BASE_TRANSIT_DAYS = 17;
+const TOTAL_TRANSIT_DAYS = BASE_TRANSIT_DAYS + CUSTOMS_EXTRA_WAIT_DAYS;
+const DELIVERY_DAY_OFFSET = TOTAL_TRANSIT_DAYS - 1;
 
 const orderShipments = [
-  buildShipment(26, 6),
-  ...Array.from({ length: 31 }, (_, index) => buildShipment(index + 1, 7)),
+  ...Array.from({ length: 31 }, (_, index) => buildShipment(index + 1, 8)),
 ];
 
-const timeline = [
+const baseTimeline = [
   {
     day: 1,
     title: "Sipariş oluşturuldu",
@@ -137,6 +140,20 @@ const timeline = [
   },
 ];
 
+const timeline = extendCustomsWait(baseTimeline, {
+  afterDay: 15,
+  extraDays: CUSTOMS_EXTRA_WAIT_DAYS,
+  makeItem: (day, offset) => ({
+    day,
+    title: "Gümrük kontrolünde bekliyor",
+    location: "İstanbul, Türkiye - Gümrük işlem merkezi",
+    copy:
+      offset === CUSTOMS_EXTRA_WAIT_DAYS
+        ? "Gönderi gümrük kontrolünde bekliyor; son ek inceleme günü tamamlanmak üzere."
+        : "Gönderi gümrük kontrolünde bekliyor; ek inceleme süreci devam ediyor.",
+  }),
+});
+
 const form = document.querySelector("#trackingForm");
 const orderInput = document.querySelector("#orderInput");
 const dateInput = document.querySelector("#dateInput");
@@ -163,6 +180,22 @@ const toast = document.querySelector("#toast");
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
+}
+
+function extendCustomsWait(baseTimeline, { afterDay, extraDays, makeItem }) {
+  return baseTimeline
+    .flatMap((item) => {
+      const timelineItem = item.day > afterDay ? { ...item, day: item.day + extraDays } : item;
+
+      if (item.day !== afterDay) return [timelineItem];
+
+      const waitDays = Array.from({ length: extraDays }, (_, index) =>
+        makeItem(afterDay + index + 1, index + 1),
+      );
+
+      return [timelineItem, ...waitDays];
+    })
+    .sort((a, b) => a.day - b.day);
 }
 
 function normalizeOrderCode(value) {
@@ -211,11 +244,11 @@ function isShipmentActive(shipment) {
 }
 
 function getCurrentShipmentDay(shipment) {
-  return clamp(getShipmentElapsedDays(shipment) + 1, 1, 17);
+  return clamp(getShipmentElapsedDays(shipment) + 1, 1, TOTAL_TRANSIT_DAYS);
 }
 
 function getDayLocation(day) {
-  return timeline[clamp(day, 1, 17) - 1].location;
+  return timeline[clamp(day, 1, TOTAL_TRANSIT_DAYS) - 1].location;
 }
 
 function getPublicLocation(location) {
@@ -226,7 +259,7 @@ function getPublicLocation(location) {
 
 function getGaugeStatusLabel(day) {
   if (day <= 1) return "SİPARİŞ OLUŞTURULDU";
-  if (day < 17) return "TAŞIMA DURUMUNDA";
+  if (day < TOTAL_TRANSIT_DAYS) return "TAŞIMA DURUMUNDA";
   return "TESLİM EDİLDİ";
 }
 
@@ -234,7 +267,7 @@ function getGaugeStage(day) {
   if (day <= 1) return 1;
   if (day <= 7) return 2;
   if (day <= 12) return 3;
-  if (day <= 16) return 4;
+  if (day < TOTAL_TRANSIT_DAYS) return 4;
   return 5;
 }
 
@@ -318,7 +351,7 @@ function getRouteContext(currentDay, shipDate, shipment) {
     };
   }
 
-  if (currentDay <= 15) {
+  if (currentDay <= 15 + CUSTOMS_EXTRA_WAIT_DAYS) {
     return {
       stage: "turkey",
       state: currentDay === 13 ? "Türkiye varışta" : "Türkiye gümrükte bekliyor",
@@ -332,12 +365,12 @@ function getRouteContext(currentDay, shipDate, shipment) {
 
   return {
     stage: "local",
-    state: currentDay === 17 ? "Teslim edildi" : "Yerel dağıtıma sevk edildi",
+    state: currentDay === TOTAL_TRANSIT_DAYS ? "Teslim edildi" : "Yerel dağıtıma sevk edildi",
     location,
-    activeStage: currentDay === 17 ? "Teslim edildi" : "Yerel dağıtım hazırlığı",
-    localCarrier: currentDay === 17 ? "Teslimat tamamlandı" : "Türkiye teslimat ağı",
+    activeStage: currentDay === TOTAL_TRANSIT_DAYS ? "Teslim edildi" : "Yerel dağıtım hazırlığı",
+    localCarrier: currentDay === TOTAL_TRANSIT_DAYS ? "Teslimat tamamlandı" : "Türkiye teslimat ağı",
     scan: `AO-TR-LOCAL-${scanSuffix}`,
-    lastScan: formatScanTime(lastScanDate, currentDay === 17 ? "20:10" : "11:55"),
+    lastScan: formatScanTime(lastScanDate, currentDay === TOTAL_TRANSIT_DAYS ? "20:10" : "11:55"),
   };
 }
 
@@ -428,7 +461,7 @@ function updateUrl(order) {
 function renderTimeline(currentDay) {
   timelineList.innerHTML = "";
 
-  timeline.slice(0, clamp(currentDay, 1, 17)).forEach((item) => {
+  timeline.slice(0, clamp(currentDay, 1, TOTAL_TRANSIT_DAYS)).forEach((item) => {
     const li = document.createElement("li");
     li.className = item.day < currentDay ? "is-complete" : "is-current";
 
@@ -571,17 +604,17 @@ function renderTracking(shipment) {
   setViewMode("result");
   const shipDate = parseLocalDate(shipment.shipDate) || startOfToday();
   const currentDay = getCurrentShipmentDay(shipment);
-  const progressPercent = Math.round((currentDay / 17) * 100);
+  const progressPercent = Math.round((currentDay / TOTAL_TRANSIT_DAYS) * 100);
   const routeContext = getRouteContext(currentDay, shipDate, shipment);
   const dayContext = timeline[currentDay - 1];
-  const isDelivered = currentDay >= 17;
+  const isDelivered = currentDay >= TOTAL_TRANSIT_DAYS;
 
   orderInput.value = shipment.code;
   dateInput.value = toInputDate(shipDate);
   lookupError.textContent = "";
   orderCode.textContent = shipment.code;
   dayValue.textContent = String(currentDay);
-  deliveryDate.textContent = formatDate(addDays(shipDate, 16));
+  deliveryDate.textContent = formatDate(addDays(shipDate, DELIVERY_DAY_OFFSET));
   currentLocation.textContent = getPublicLocation(routeContext.location);
   lastUpdated.textContent = routeContext.lastScan;
   activeStage.textContent = routeContext.activeStage;
@@ -593,7 +626,7 @@ function renderTracking(shipment) {
   progressFill.style.width = `${progressPercent}%`;
   progressLabel.textContent = `${progressPercent}%`;
   statusTitle.textContent = isDelivered
-    ? "17. Gün - Sipariş Teslim Edildi"
+    ? `${TOTAL_TRANSIT_DAYS}. Gün - Sipariş Teslim Edildi`
     : `${currentDay}. Gün - ${dayContext.title}`;
   statusCopy.textContent = dayContext.copy;
 
